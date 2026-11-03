@@ -1,0 +1,10 @@
+{
+  "appId": "pro.injector.app",
+  "appName": "INJECTOR PRO",
+  "webDir": "www",
+  "backgroundColor": "#0a0f1d",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat", "iconColor": "#22d3ee" }
+  }
+}
