@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [main, master, align-firmware-4-1]
+    branches: [main, master]
   pull_request:
     branches: [main]
   workflow_dispatch:
