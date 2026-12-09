@@ -152,21 +152,30 @@ function umSheet() {
  const u = S.um || { cyl: S.cyl || 4, res: {}, flow: { 1: {}, 2: {}, 3: {} }, info: {}, ph: 0, mask: 15, end: null }, t = S.t || {}, ph = u.ph || t.ph, cyl = u.cyl || 4;
  let steps = ''; for (let i = 1; i <= 17; i++) steps += `<i class="${i < ph ? 'd' : i === ph ? 'n' : ''}"></i>`;
  let b = '';
- if (u.end !== null && u.end !== undefined) return `<div class="sheet"><div class="hd"><h2>اولترا مکس</h2></div><div class="ok-burst ${u.end ? '' : 'bad'}"><svg viewBox="0 0 100 100"><circle class="c" cx="50" cy="50" r="46"/><path class="t" d="${u.end ? 'M28 52l15 15 29-32' : 'M32 32l36 36M68 32L32 68'}"/></svg></div>${umReport(u)}<div class="row" style="margin-top:8px">${U.last ? `<button class="b p" data-act="shareLast">${ic('share', 20)} ارسال گزارش</button>` : ''}<button class="b g" data-act="umClose">${ic('check', 20)} بستن</button></div></div>`;
- if (TIMED.includes(ph)) b = bigRing('rv') + `<div class="grid"><div class="kv"><b class="num" data-b="rpm">0</b><span>rpm</span></div><div class="kv"><b class="num" data-b="pulse">0</b><span>پالس (ms)</span></div><div class="kv"><b class="num" data-b="pumpv">0</b><span>پمپ ٪</span></div></div>${nozzles()}` + ([4, 10, 16].includes(ph) ? '<div class="msg w">در تست دبی توان پمپ ثابت است.</div>' : `<div class="steer"><button class="b" data-act="ofs" data-d="-5">${ic('minus', 26)}</button><div class="lv"><b class="num" data-b="ofs">0</b><span class="sub">تنظیم توان ٪</span></div><button class="b" data-act="ofs" data-d="5">${ic('plus', 26)}</button></div>`);
- else if ([4, 10, 16].includes(ph)) { const n = ph === 4 ? 1 : ph === 10 ? 2 : 3, m = n === 3 ? (t.mask || u.mask) : (u.mask || 15); b = '<p class="sub">حجم جمع‌شده‌ی هر انژکتور را بر حسب cc وارد کنید.</p>'; for (let i = 0; i < cyl; i++) if ((m >> i) & 1) b += `<label>انژکتور ${i + 1} (cc)</label><input id="fl${i}" type="number" step="0.1" inputmode="decimal" value="${u.flow[n][i] ?? ''}">`; b += `<div class="row"><button class="b p" data-act="saveFlow" data-n="${n}" data-m="${m}">ثبت و ادامه</button></div>`; }
- else if (ph === 11) { b = '<p class="sub">هر انژکتوری که هنوز کثیف است را علامت بزنید. اگر همه تمیزند، بدون علامت ادامه دهید.</p><div class="chips">'; for (let i = 0; i < cyl; i++) if (((u.mask || 15) >> i) & 1) b += `<label class="chip" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="dy${i}" style="width:auto">انژکتور ${i + 1}</label>`; b += `</div><div class="row"><button class="b p" data-act="sendDirty" data-c="${cyl}">ادامه</button></div>`; }
+ if (u.end !== null && u.end !== undefined) return `<div class="sheet"><div class="hd"><h2>شستشوی حرفه‌ای</h2></div><div class="ok-burst ${u.end ? '' : 'bad'}"><svg viewBox="0 0 100 100"><circle class="c" cx="50" cy="50" r="46"/><path class="t" d="${u.end ? 'M28 52l15 15 29-32' : 'M32 32l36 36M68 32L32 68'}"/></svg></div>${umReport(u)}<div class="row" style="margin-top:8px">${U.last ? `<button class="b p" data-act="shareLast">${ic('share', 20)} ارسال گزارش</button>` : ''}<button class="b g" data-act="umClose">${ic('check', 20)} بستن</button></div></div>`;
+ if (TIMED.includes(ph)) b = bigRing('rv') + `<div class="grid"><div class="kv"><b class="num" data-b="rpm">0</b><span>rpm</span></div><div class="kv"><b class="num" data-b="pulse">0</b><span>پالس (ms)</span></div><div class="kv"><b class="num" data-b="pumpv">0</b><span>پمپ ٪</span></div></div>${nozzles()}` + ([4, 10, 16].includes(ph) ? '<div class="msg w">تست دبی در این مرحله به‌صورت زمان‌دار اجرا می‌شود. فریمور ۴.۱ مقدار حجمیِ سی‌سی را از طریق بلوتوث نمی‌فرستد؛ بنابراین این عدد در گزارش اپ ثبت نمی‌شود.</div>' : `<div class="steer"><button class="b" data-act="ofs" data-d="-5">${ic('minus', 26)}</button><div class="lv"><b class="num" data-b="ofs">0</b><span class="sub">تنظیم توان ٪</span></div><button class="b" data-act="ofs" data-d="5">${ic('plus', 26)}</button></div>`);
+  else if (ph === 11) { b = '<p class="sub">هر انژکتوری که هنوز کثیف است را علامت بزنید. اگر همه تمیزند، بدون علامت ادامه دهید.</p><div class="chips">'; for (let i = 0; i < cyl; i++) if (((u.mask || 15) >> i) & 1) b += `<label class="chip" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="dy${i}" style="width:auto">انژکتور ${i + 1}</label>`; b += `</div><div class="row"><button class="b p" data-act="sendDirty" data-c="${cyl}">ادامه</button></div>`; }
  else if (WAITN[ph]) b = `<div class="empty">${ic('info')}<div>${WAITN[ph]}</div></div><div class="row"><button class="b p" data-act="umNext">${ic('play', 20)} ادامه</button></div>`;
  else if ([1, 7, 14].includes(ph)) b = resHtml(S.res);
  else b = `<div class="empty"><div class="skel" style="width:120px;margin:auto"></div><p>لطفاً صبر کنید…</p></div>`;
- return `<div class="sheet ${t.scr === 6 ? 'paused' : ''}"><div class="hd"><h2>اولترا مکس</h2>${curTarget()}</div><div class="stepper">${steps}</div><div style="font-size:19px;text-align:center;margin:4px 0 8px">${PH[ph] || ''}</div>${b}<div class="row" style="margin-top:auto"><button class="b r" data-act="stop">${ic('stop', 20)} توقف کامل</button></div>${wavesH}</div>`;
+ return `<div class="sheet ${t.scr === 6 ? 'paused' : ''}"><div class="hd"><h2>شستشوی حرفه‌ای</h2>${curTarget()}</div><div class="stepper">${steps}</div><div style="font-size:19px;text-align:center;margin:4px 0 8px">${PH[ph] || ''}</div>${b}<div class="row" style="margin-top:auto"><button class="b r" data-act="stop">${ic('stop', 20)} توقف کامل</button></div>${wavesH}</div>`;
 }
 function umReport(u) {
- const cyl = u.cyl || 4; let h = '<div class="card">';
- const R = u.res; if (R[1] || R[2] || R[3]) { h += '<table><tr><th>انژکتور</th><th>مقاومت ۱</th><th>مقاومت ۲</th><th>مقاومت ۳</th></tr>'; for (let i = 0; i < cyl; i++) h += `<tr><td>${i + 1}</td>` + [1, 2, 3].map((k) => { const r = R[k]; return `<td class="num">${r && ((r.mask >> i) & 1) ? (r.s[i] === 0 ? (r.r[i] / 10).toFixed(1) : RSN[r.s[i]]) : '-'}</td>`; }).join('') + '</tr>'; h += '</table>'; }
- h += '<table style="margin-top:10px"><tr><th>انژکتور</th><th>دبی ۱</th><th>دبی ۲</th><th>دبی ۳</th><th>تغییر</th></tr>';
- for (let i = 0; i < cyl; i++) { const a = u.flow[1][i], b = u.flow[2][i], c = u.flow[3][i], last = c ?? b, chg = (a && last) ? (((last - a) / a) * 100).toFixed(1) + '٪' : '-'; h += `<tr><td>${i + 1}</td><td class="num">${a ?? '-'}</td><td class="num">${b ?? '-'}</td><td class="num">${c ?? '-'}</td><td class="num" style="color:var(--ok)">${chg}</td></tr>`; }
- return h + '</table></div>';
+  const cyl = u.cyl || 4; let h = '<div class="card">';
+  const R = u.res; if (R[1] || R[2] || R[3]) {
+   h += '<table><tr><th>انژکتور</th><th>مقاومت ۱</th><th>مقاومت ۲</th><th>مقاومت ۳</th></tr>';
+   for (let i = 0; i < cyl; i++) h += `<tr><td>${i + 1}</td>` + [1, 2, 3].map((k) => { const r = R[k]; return `<td class="num">${r && ((r.mask >> i) & 1) ? (r.s[i] === 0 ? (r.r[i] / 10).toFixed(1) : RSN[r.s[i]]) : '-'}</td>`; }).join('') + '</tr>';
+   h += '</table>';
+  }
+  const hasFlow = [1, 2, 3].some((k) => u.flow[k] && Object.values(u.flow[k]).some((v) => v !== null && v !== undefined));
+  if (hasFlow) {
+   h += '<table style="margin-top:10px"><tr><th>انژکتور</th><th>دبی ۱</th><th>دبی ۲</th><th>دبی ۳</th><th>تغییر</th></tr>';
+   for (let i = 0; i < cyl; i++) { const a = u.flow[1][i], b = u.flow[2][i], c = u.flow[3][i], last = c ?? b, chg = (a && last) ? (((last - a) / a) * 100).toFixed(1) + '٪' : '-'; h += `<tr><td>${i + 1}</td><td class="num">${a ?? '-'}</td><td class="num">${b ?? '-'}</td><td class="num">${c ?? '-'}</td><td class="num" style="color:var(--ok)">${chg}</td></tr>`; }
+   h += '</table>';
+  } else {
+   h += '<p class="sub" style="margin-top:12px">فریمور ۴.۱ زمان و وضعیت مراحل تست دبی را می‌فرستد، اما حجم سی‌سیِ اندازه‌گیری‌شده را از طریق بلوتوث ارسال نمی‌کند؛ این عدد در گزارش اپ ثبت نشده است.</p>';
+  }
+  return h + '</div>';
 }
 // ---------- رندر اصلی ----------
 function render(keep = true) {
@@ -211,7 +220,7 @@ function onT(prev) {
  if (t.scr === 7 && U.job && !(S.um && S.um.end === null)) finishJob(!U.stopReq && U.lastRem <= 3);
  if (t.scr === 0 && prev === 4 && U.pendRes.length && !U.job) { const j = { id: store.uid(), ts: Date.now(), test: 99, testName: 'اندازه‌گیری مقاومت', cyl: S.cyl || 4, customerId: D().current.customerId, vehicleId: D().current.vehicleId, res: U.pendRes.splice(0), flows: {}, notes: '', dur: 0, ok: true }; store.addJob(j); toast('نتیجه‌ی مقاومت در پرونده ذخیره شد'); }
  if (Date.now() - U.svcAt > 20000 && (t.scr === 5 || t.scr === 8)) { U.svcAt = Date.now(); nat.updateService(`${TN[t.test] || ''} — ${mmss(t.rem)} مانده`); }
- if (t.scr === 8 && document.hidden && S.um && [9, 11, 15].includes(S.um.ph) && U.waitNotified !== S.um.ph) { U.waitNotified = S.um.ph; nat.notify(3, 'اولترا مکس', 'برنامه منتظر اقدام شماست'); }
+ if (t.scr === 8 && document.hidden && S.um && [9, 11, 15].includes(S.um.ph) && U.waitNotified !== S.um.ph) { U.waitNotified = S.um.ph; nat.notify(3, 'شستشوی حرفه‌ای', 'برنامه منتظر اقدام شماست'); }
 }
 subscribe((k, d) => {
  if (k === 'toast') return toast(d);
@@ -249,11 +258,11 @@ function openJob(id) {
 }
 async function startTest(name) {
  if (S.t && S.t.scr !== 0) { toast('دستگاه الان مشغول است؛ ابتدا دستگاه را به صفحه اصلی برگردانید'); return; }
- if (name === 'UMAX' && !(await ask('اولترا مکس', 'این برنامه چند مرحله دارد و در بعضی مراحل باید شیر یا حجم را ثبت کنید. شروع شود؟', 'شروع', 'بعداً'))) return;
+ if (name === 'UMAX' && !(await ask('شستشوی حرفه‌ای', 'این برنامه چند مرحله دارد؛ در دو مرحله باید وضعیت شیر را تغییر دهید و در یک مرحله انژکتورهای باقی‌مانده را مشخص کنید. شروع شود؟', 'شروع', 'بعداً'))) return;
  S.res = null; S.um = null; U.pendRes = []; U.job = null; const r = await cmd('START,' + name); if (r) { tap(true); toast('شروع شد'); }
 }
 const A = {
- connect: () => doConnect(false), demo: () => doConnect(true), disc: () => { disconnect(); }, logout: async () => { await logout(); U.pin = ''; }, coilInfo: () => toast('تست کویل در فریمور ۴.۱ از طریق بلوتوث ارائه نشده است؛ این تست را از منوی خود دستگاه اجرا کنید.'), resBack: () => cmd('BACK'),
+ connect: () => doConnect(false), demo: () => doConnect(true), disc: () => { disconnect(); }, logout: async () => { await logout(); U.pin = ''; }, coilInfo: () => toast('تست کویل در فریمور ۴.۱ از طریق بلوتوث ارائه نشده است؛ این تست را از منوی خود دستگاه اجرا کنید.'), resBack: () => cmd('STOP'),
  pin: (el) => pinKey(el.dataset.k), tab: (el) => { U.tab = el.dataset.t; tap(); if (U.tab === 'tech') { S.tab = 'cal'; loadTech().then(() => render(true)); } render(false); },
  sub: (el) => { S.tab = el.dataset.t; tap(); render(true); }, start: (el) => startTest(el.dataset.t), pick: pickTarget,
  addCust: custForm, addVeh: (el) => vehForm(el.dataset.id), delCust: async (el) => { if (await ask('حذف مشتری', 'مشتری و خودروهایش حذف شود؟ (گزارش‌ها می‌مانند)', 'حذف', 'نه')) { store.delCustomer(el.dataset.id); render(); } },
@@ -263,7 +272,7 @@ const A = {
  doneOk: async () => { await cmd('OK'); }, ofs: (el) => { const t = S.t; if (t) cmd('PUMPOFS,' + Math.max(-30, Math.min(30, t.ofs + +el.dataset.d))); tap(); },
  lv: (el) => { const t = S.t; if (t) cmd(`LIVE,${Math.max(300, Math.min(6500, t.rpm + +el.dataset.r))},${Math.max(500, Math.min(20000, t.pulse + +el.dataset.p))}`); tap(); },
  umNext: () => cmd('NEXT'), umClose: async () => { S.um = null; if (S.t && S.t.scr === 7) await cmd('OK'); render(true); },
- saveFlow: async (el) => { const n = +el.dataset.n, m = +el.dataset.m, u = S.um; for (let i = 0; i < (u.cyl || 4); i++) { if (!((m >> i) & 1)) continue; const e = $('#fl' + i); u.flow[n][i] = e && e.value !== '' ? parseFloat(e.value) : null; } await cmd('NEXT'); },
+ 
  sendDirty: async (el) => { let m = 0; for (let i = 0; i < +el.dataset.c; i++) { const e = $('#dy' + i); if (e && e.checked) m |= 1 << i; } await cmd('DIRTY,' + m); },
  theme: () => { const s = D().settings; s.theme = s.theme === 'dark' ? 'light' : 'dark'; store.save(); nat.setupChrome(s.theme === 'dark'); render(); },
  tog: (el) => { const s = D().settings; s[el.dataset.k] = !s[el.dataset.k]; store.save(); render(); },
