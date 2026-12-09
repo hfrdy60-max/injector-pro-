@@ -1,6 +1,6 @@
 // گزارش کار: تصویر PNG (برای واتساپ) و متن
 import { customer, vehicle } from './store.js';
-export const TN = { 0: 'تست کامل', 1: 'تست جاروب', 2: 'تست نشتی', 3: 'شستشوی خودکار', 4: 'تست دستی', 5: 'دلخواه ۱', 6: 'اولترا', 7: 'تست تکی', 8: 'تست زنده', 9: 'دلخواه ۲', 10: 'اولترا مکس', 99: 'اندازه‌گیری مقاومت' };
+export const TN = { 0: 'تست دبی', 1: 'تست نشتی', 2: 'شستشوی خودکار', 3: 'تست دستی', 4: 'تست اولترا', 5: 'تست تک انژکتور', 6: 'شستشوی حرفه‌ای', 99: 'اندازه‌گیری مقاومت' };
 const RS = ['سالم', 'خراب', 'قطع', 'اتصال کوتاه'];
 export const fmtDate = (ts) => { try { return new Date(ts).toLocaleString('fa-IR', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return new Date(ts).toLocaleString(); } };
 export const fmtDur = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
