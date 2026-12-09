@@ -13,7 +13,7 @@ export const emit = (k, d) => subs.forEach((f) => { try { f(k, d); } catch (e) {
 const dec = (s) => s;
 export async function connect(demo = false) {
  try {
-  S.demo = demo;
+  S.demo = demo; S.enMask = null; S.res = null; S.um = null; S.lastScr = -1; S.runTotal = 0;
   tr = demo ? await SimDevice.open(onText, onDisc) : await bleOpen(onText, onDisc);
   S.conn = true; S.level = 0; S.compat = false; emit('conn');
   const h = await req('HELLO', 'HI'); hello(h[0]);
@@ -36,7 +36,7 @@ export async function connect(demo = false) {
 }
 function hello(l) { const p = (l || '').split(','); S.ver = p[1] || ''; S.cyl = +p[2] || 4; S.pinSet = p[3] === '1'; S.level = +p[4] || 0; S.opSet = p[5] === '1'; S.proto = +p[6] || 1; }
 export function disconnect() { try { tr && tr.close(); } catch (e) { /* */ } onDisc(); }
-function onDisc() { clearInterval(hb); S.conn = false; S.compat = false; S.level = 0; S.t = null; S.cs = null; S.st = null; tr = null; emit('conn'); emit('toast', 'ارتباط با دستگاه قطع شد'); }
+function onDisc() { clearInterval(hb); S.conn = false; S.compat = false; S.level = 0; S.t = null; S.cs = null; S.st = null; S.res = null; S.enMask = null; S.um = null; S.lastScr = -1; S.runTotal = 0; tr = null; emit('conn'); emit('toast', 'ارتباط با دستگاه قطع شد'); }
 function onText(t) { rbuf += t; let i; while ((i = rbuf.indexOf('\n')) >= 0) { const l = rbuf.slice(0, i).trim(); rbuf = rbuf.slice(i + 1); if (l) line(l); } }
 function line(l) {
  const p = l.split(','), tag = p[0], v = p.slice(1).map(Number);
