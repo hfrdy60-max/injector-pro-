@@ -55,7 +55,6 @@ const TILES = [
  ['SINGLE', 'تست تک انژکتور', 'اجرای تست روی انژکتور انتخابی', 'single', '#a78bfa', '#7c3aed'],
  ['COIL', 'تست کویل', 'فعلاً فقط از روی دستگاه', 'report', '#94a3b8', '#64748b']
  ];
-function homeView()];
 function homeView() {
  const t = S.t, other = t && [1, 2, 3, 11, 12].includes(t.scr);
  return `<div class="view"><h1 class="title">شستشو و تست</h1>${targetCard()}
