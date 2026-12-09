@@ -49,8 +49,8 @@ function event(tag, v) {
   case 'T': {
    const n = { scr: v[0], test: v[1], ph: v[2], rpm: v[3], pulse: v[4], rem: v[5], mask: v[6], pump: v[7] / 10, ofs: v[8], temp: v[9] / 10, V: v[10] / 10 };
    const prev = S.lastScr;
-   if (n.scr !== prev) { if (n.scr === 6) S.runTotal = 0; S.lastScr = n.scr; }
-   if ((n.scr === 6 || n.scr === 9) && n.rem > S.runTotal) S.runTotal = n.rem;
+   if (n.scr !== prev) { if (n.scr === 5) S.runTotal = 0; S.lastScr = n.scr; }
+    if ((n.scr === 5 || n.scr === 8) && n.rem > S.runTotal) S.runTotal = n.rem;
    S.t = n; emit('t', { prev }); break;
   }
   case 'ST': S.st = { V: v[0] / 10, T: v[1] / 10, pct: v[2] / 10, Q: v[3] / 10, al: v[4], fl: v[5], scr: v[6] };
