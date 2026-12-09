@@ -73,7 +73,7 @@ export class Sim {
   const name = (t[1] || '').toUpperCase();
   if (this.scr !== 0) return this.emit('ERR,BUSY');
   if (name === 'RES') {
-   this.resFromWash = false; this.emit('OK');
+   this.resFromWash = false; this.scr = 4; this.emit('OK');
    this.runRes((1 << this.cyl) - 1, 0, () => { this.scr = 4; });
    return;
   }
@@ -81,7 +81,7 @@ export class Sim {
   this.test = TESTS[name]; this.emit('OK');
   if (name === 'UMAX') return this.startUm();
   if (name === 'LEAK') {
-   if (!this.resMeasured || this.en !== ((1 << this.cyl) - 1)) return;
+   if (!this.resMeasured || !(this.en & ((1 << this.cyl) - 1))) return;
    this.startRun(); return;
   }
   this.resFromWash = true; this.scr = 4;
